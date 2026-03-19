@@ -1,0 +1,96 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: aqua;
+}
+.circulos{
+    width: 600px;
+    padding: 10px;
+    border: 5px solid coral;
+    display: grid;
+    grid-template-columns:repeat(4,1fr);
+    gap: 10px;
+}
+.circulo{
+    background-color: chartreuse;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    cursor: pointer;
+}
+.eliminado{
+    animation: eliminar 0.3s;
+    opacity: 0;
+    pointer-events: none;
+}
+.timer{
+    width: 600px;
+    height: 10px;
+    padding: 10px;
+    border: 5px solid coral;
+    margin-top: 20px;
+    display: flex;
+}
+.timer div{
+    background-color: chartreuse;
+    margin: 0 5px;
+}
+
+.modal-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.modal-overlay.hidden{
+    display: none;
+}
+
+.modal-card{
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    width: min(320px, 90vw);
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.modal-card button{
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 999px;
+    background-color: coral;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+@keyframes eliminar {
+    0%{
+      scale: 1;
+      opacity: 1;
+    }
+    5%{
+      scale: 1.2;
+      opacity: 1;
+    }
+    99%{
+      scale: 0.0001;
+      opacity: 1;
+    }
+    100%{
+      scale: 0.0001;
+      opacity: 0;
+    }
+}
